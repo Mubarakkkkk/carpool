@@ -1,0 +1,13 @@
+@use './base/typography.scss' as *;
+
+@use './components/driver_reg.scss' as *;
+@use './components/home_header.scss' as *;
+@use './components/home_main_carpool.scss' as *;
+@use './components/home_main_dashboard.scss' as *;
+@use './components/home_main_mybooking.scss' as *;
+@use './components/home_main_shuttle.scss' as *;
+@use './components/home_main.scss' as *;
+@use './components/login_form.scss' as *;
+@use './components/student_reg.scss' as *;
+
+@use './pages/login.scss' as *;

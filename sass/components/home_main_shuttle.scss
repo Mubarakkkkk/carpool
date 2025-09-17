@@ -1,0 +1,328 @@
+@use '../abstracts/variables.scss' as *;
+
+.home {
+
+    &__shuttle {
+        padding: .7rem 3rem;
+    }
+
+    &__shuttle-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+   
+    &__shuttle-header {
+        color: $close-to-dark;
+    }
+
+    &__shuttle-h3 {
+        font-size: 1.5rem;
+        margin-bottom: -.4rem;
+    }
+
+    &__shuttle-text {
+        font-size: .8rem;
+    }
+
+    &__shuttle-modal-btn {
+        background-color: $medium-dark-blue-2;
+        border-radius: .5rem;
+        border: 0;
+        font-size: .7rem;
+        cursor: pointer;
+        color: $pure-white;
+        outline: none;
+        padding: .5rem 1rem;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        &:hover {
+            background-color: $medium-dark-blue;
+        }
+    }
+
+    &__shuttle-plus-icon {
+        width: 1rem;
+        margin-right: .2rem;
+    }
+
+     //////////////////////////// View Listed shuttle booking /////////////////////////////////
+
+    &__view-listed-shuttle-container {
+        background-color: $pure-white;
+        box-shadow: $box-shadow;
+        border: 1px solid $light-dark;
+        border-radius: .5rem;
+        padding: 1rem;
+        
+        &:not(:last-child) {
+            margin-bottom: 1rem;
+        }
+    }
+
+    &__view-listed-shuttle-box-1 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__view-listed-shuttle-box-2 {
+       
+    }
+    
+    &__view-listed-shuttle-box-3 {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        margin-bottom: -1rem;
+    }
+
+    &__view-listed-shuttle-icon {
+        color: $medium-dark-blue-2;
+        width: 1rem;
+    }
+    &__view-listed-shuttle-text-title {
+        font-size: .8rem;
+        margin-left: -.7rem;
+        color: $light-dark
+
+    }
+
+    &__view-listed-shuttle-box-4 {
+        display: flex;
+        align-items: center;
+        gap: .3rem;
+
+        color: $close-to-dark;
+        //margin-top: -1rem;
+    }
+
+    &__view-listed-shuttle-txt {
+        font-size: .8rem;
+    }
+
+    &__shuttle-driver-details-container {
+        
+    }
+
+    &__shuttle-driver-name {
+        font-size: 1.2rem;
+        font-weight: 500;
+        text-align: center;
+    }
+
+    &__shuttle-view-btn {
+        padding: .3rem 1rem;
+        border: 0;
+        outline: 0;
+        color: $pure-white;
+        cursor: pointer;
+        background-color: $medium-dark-blue-2;
+        border-radius: 3px;
+        font-size: .7rem;
+        opacity: 0;
+
+        &:hover {
+            background-color: $medium-dark-blue;
+        }
+    }
+
+    &__shuttle-driver-buttons {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+    &__shuttle-form-btns {
+        width: 100%;
+    }
+
+    &__shuttle-btn-join {
+        width: 100%;
+        margin-bottom: .5rem;
+        padding: .3rem;
+        border-radius: .5rem;
+        border: 0;
+        background-color: $medium-dark-blue-2;
+        color: $pure-white;
+        cursor: pointer;
+        font-size: .7rem;
+
+        &:hover {
+            background-color: $medium-dark-blue;
+        }
+    }
+
+    &__shuttle-btn-booked {
+        width: 100%;
+        padding: .3rem;
+        border-radius: .5rem;
+        border: 0;
+        background-color: $medium-dark-blue-2;
+        color: $pure-white;
+        cursor: pointer;
+        font-size: .7rem;
+        opacity: 1;
+    }
+
+    &__shuttle-btn-booked-invisible {
+        opacity: 0;
+    }
+}
+
+//////////////////////////////////  this one is shuttle modal form
+
+.shuttle-modal {
+    position: fixed;
+    top: 0; right: 0; left: 0;
+    height: 100vh;
+    z-index: 1;
+    overflow: auto;
+    visibility: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &.active {
+        visibility: visible;
+    }
+
+    &__form {
+        box-shadow: 0 0 0px 100rem rgba(#000000,  .8);
+        background-color: $pure-white;
+        border-radius: 1rem;
+        padding: .3rem 1rem;
+        // max-width: 25rem;
+        // width: 100%;
+    }
+
+    &__heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        margin-bottom: -1rem;
+    }
+
+    &__title {
+        font-size: 1.2rem;
+        //color: $black-fade-big-color; 
+    }
+
+    &__icon-cancel {
+        display: inline-block;
+        cursor: pointer;
+        //color: $black-fade-small-color;
+        width: 3rem; height: 3rem;
+        border-radius: .3rem;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+        &:hover {
+            //background-color: $primary-color-fade-text-blue;
+            //color: $black-fade-big-color;
+        }
+    }
+
+    &__title-details {
+        display: flex;
+        align-items: center;
+
+        font-size: .8rem;
+    }
+
+    &__icon {
+        margin-right: .3rem;
+        width: 1rem;
+        color: $medium-dark-blue-2;
+    }
+
+    &__title-text {
+        
+    }
+
+    &__wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    &__group {
+        flex: 1 1 35rem;
+    }
+
+    &__label {
+        display: inline-block;
+        font-size: .8rem;
+        //color: $black-fade-small-color;
+        margin-bottom: .1rem;
+    }
+
+    &__input {
+        width: 95%;
+        border-radius: .5rem;
+        border: 1px solid $light-dark;
+       // background-color: $white-color;
+        padding: .3rem;
+        //color: $black-fade-big-color;
+        font-size: .8rem;
+
+        &:focus {
+            outline: none;
+        }
+    }
+
+    &__select {
+        width: 100%;
+        border-radius: .5rem;
+        border: 1px solid $light-dark;
+        padding: .3rem;
+
+        &:focus {
+            outline: none;
+        }
+    }
+
+    &__btn-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__btn-cancel {
+        border-radius: 1rem;
+        border: 1px solid $medium-dark-blue;
+        background-color: $pure-white;
+        color: $medium-dark-blue;
+        cursor: pointer;
+        width: 100%;
+        padding: .5rem;
+        text-align: center;
+        font-size: .7rem;
+        width: 8rem;
+        margin-top: 1rem;
+    }
+
+    &__btn-ride {
+        border-radius: 1rem;
+        border: 1px solid $medium-dark-blue;;
+        background-color: $medium-dark-blue;
+        color: $pure-white;
+        cursor: pointer;
+        width: 100%;
+        padding: .5rem;
+        text-align: center;
+        font-size: .7rem;
+        width: 8rem;
+        margin-top: 1rem;
+    }
+
+}

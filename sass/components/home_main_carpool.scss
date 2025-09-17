@@ -1,0 +1,371 @@
+@use '../abstracts/variables.scss' as *;
+
+.home {
+
+    &__carpool {
+        padding: .7rem 3rem;
+    }
+
+    &__carpool-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+   
+    &__carpool-header {
+        color: $close-to-dark;
+    }
+
+    &__carpool-h3 {
+        font-size: 1.5rem;
+        margin-bottom: -.4rem;
+    }
+
+    &__carpool-text {
+        font-size: .8rem;
+    }
+
+    &__carpool-modal-btn {
+        background-color: $medium-dark-blue-2;
+        border-radius: .5rem;
+        border: 0;
+        font-size: .7rem;
+        cursor: pointer;
+        color: $pure-white;
+        outline: none;
+        padding: .5rem 1rem;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        &:hover {
+            background-color: $medium-dark-blue;
+        }
+    }
+
+    &__carpool-plus-icon {
+        width: 1rem;
+        margin-right: .2rem;
+    }
+
+    //////////////////////////// View Listed Carpool /////////////////////////////////
+
+    &__view-listed-carpool-container {
+        background-color: $pure-white;
+        box-shadow: $box-shadow;
+        border: 1px solid $light-dark;
+        border-radius: .5rem;
+        padding: 1rem;
+        
+        &:not(:last-child) {
+            margin-bottom: 1rem;
+        }
+    }
+
+    &__view-listed-carpool-box-1 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__view-listed-carpool-box-2 {
+       
+    }
+    
+    &__view-listed-carpool-box-3 {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        margin-bottom: -1rem;
+    }
+
+    &__view-listed-carpool-icon {
+        color: $medium-dark-blue-2;
+        width: 1rem;
+    }
+    &__view-listed-carpool-text-title {
+        font-size: .8rem;
+        margin-left: -.7rem;
+        color: $light-dark
+
+    }
+
+    &__view-listed-carpool-box-4 {
+        display: flex;
+        align-items: center;
+        gap: .3rem;
+
+        color: $close-to-dark;
+        //margin-top: -1rem;
+    }
+
+    &__view-listed-carpool-txt {
+        font-size: .8rem;
+    }
+
+    &__driver-details-container {
+        
+    }
+
+    &__driver-name {
+        font-size: 1.2rem;
+        font-weight: 500;
+        text-align: center;
+    }
+
+    &__view-btn {
+        padding: .3rem 1rem;
+        border: 0;
+        outline: 0;
+        color: $pure-white;
+        cursor: pointer;
+        background-color: $medium-dark-blue-2;
+        border-radius: 3px;
+        font-size: .7rem;
+
+        &:hover {
+            background-color: $medium-dark-blue;
+        }
+    }
+
+    &__driver-buttons {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+    &__form-btns {
+        width: 100%;
+    }
+
+    &__btn-join {
+        width: 100%;
+        margin-bottom: .5rem;
+        padding: .3rem;
+        border-radius: .5rem;
+        border: 0;
+        background-color: $medium-dark-blue-2;
+        color: $pure-white;
+        cursor: pointer;
+        font-size: .7rem;
+
+        &:hover {
+            background-color: $medium-dark-blue;
+        }
+    }
+
+    &__btn-booked {
+        width: 100%;
+        padding: .3rem;
+        border-radius: .5rem;
+        border: 0;
+        background-color: $medium-dark-blue-2;
+        color: $pure-white;
+        cursor: pointer;
+        font-size: .7rem;
+        opacity: 1;
+    }
+
+    &__btn-booked-invisible {
+        opacity: 0;
+    }
+   
+
+}
+
+
+//////////////////////////////////
+
+.modal {
+    position: fixed;
+    top: 0; right: 0; left: 0;
+    height: 100vh;
+    z-index: 1;
+    overflow: auto;
+    visibility: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &.active {
+        visibility: visible;
+    }
+
+    &__form {
+        box-shadow: 0 0 0px 100rem rgba(#000000,  .8);
+        background-color: $pure-white;
+        border-radius: 1rem;
+        padding: .3rem 1rem;
+        // max-width: 25rem;
+        // width: 100%;
+    }
+
+    &__heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        margin-bottom: -1rem;
+    }
+
+    &__title {
+        font-size: 1.2rem;
+        //color: $black-fade-big-color; 
+    }
+
+    &__icon-cancel {
+        display: inline-block;
+        cursor: pointer;
+        //color: $black-fade-small-color;
+        width: 3rem; height: 3rem;
+        border-radius: .3rem;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+        &:hover {
+            //background-color: $primary-color-fade-text-blue;
+            //color: $black-fade-big-color;
+        }
+    }
+
+    &__title-details {
+        display: flex;
+        align-items: center;
+
+        font-size: .8rem;
+    }
+
+    &__icon {
+        margin-right: .3rem;
+        width: 1rem;
+        color: $medium-dark-blue-2;
+    }
+
+    &__title-text {
+        
+    }
+
+    &__wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    &__group {
+        flex: 1 1 35rem;
+    }
+
+    &__label {
+        display: inline-block;
+        font-size: .8rem;
+        //color: $black-fade-small-color;
+        margin-bottom: .1rem;
+    }
+
+    &__input {
+        width: 95%;
+        border-radius: .5rem;
+        border: 1px solid $light-dark;
+       // background-color: $white-color;
+        padding: .3rem;
+        //color: $black-fade-big-color;
+        font-size: .8rem;
+
+        &:focus {
+            outline: none;
+        }
+    }
+
+    &__select {
+        width: 100%;
+        border-radius: .5rem;
+        border: 1px solid $light-dark;
+        padding: .3rem;
+
+        &:focus {
+            outline: none;
+        }
+    }
+
+    &__btn-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__btn-cancel {
+        border-radius: 1rem;
+        border: 1px solid $medium-dark-blue;
+        background-color: $pure-white;
+        color: $medium-dark-blue;
+        cursor: pointer;
+        width: 100%;
+        padding: .5rem;
+        text-align: center;
+        font-size: .7rem;
+        width: 8rem;
+        margin-top: 1rem;
+    }
+
+    &__btn-ride {
+        border-radius: 1rem;
+        border: 1px solid $medium-dark-blue;;
+        background-color: $medium-dark-blue;
+        color: $pure-white;
+        cursor: pointer;
+        width: 100%;
+        padding: .5rem;
+        text-align: center;
+        font-size: .7rem;
+        width: 8rem;
+        margin-top: 1rem;
+    }
+
+}
+
+/// show carpool details modal form all registers carpool details => not Driver details
+.show-carpool-details {
+    box-shadow: 0 0 0px 100rem rgba(#000000,  .8);
+    background-color: $pure-white;
+    border-radius: 1rem;
+    padding: .3rem 1rem;
+    width: 20rem;
+    position: fixed;
+   // margin-top: 20rem;
+   // position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+
+    &__box {
+       
+        & p {
+
+        }
+
+    }
+
+    &__cnc {
+        margin-right: 0;
+        cursor: pointer;
+        display: inline-block;
+       
+    }
+
+    &__text {
+        display: inline-block;
+        font-size: 1.2rem;
+        color: $light-dark;
+    }
+
+    &__val {
+        display: inline-block;
+        margin-left: .7rem;
+        color: $close-to-dark;
+    }
+}

@@ -1,0 +1,11 @@
+@use '../abstracts/variables.scss' as *;
+
+.login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 100vh;
+    background: linear-gradient(rgba($medium-dark-blue, .8)), url('../../src/assets/shuttle-1.jpeg');
+    
+}

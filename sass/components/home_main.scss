@@ -1,0 +1,11 @@
+@use '../abstracts/variables.scss' as *;
+
+.home {
+
+    &__main {
+        padding-top: 4rem;
+        background-color: $light-dark-2;
+       
+        
+    }
+}

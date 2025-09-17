@@ -1,0 +1,88 @@
+@use '../abstracts/variables.scss' as *;
+
+.student {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 100vh;
+    background: linear-gradient(rgba($medium-dark-blue, .8));
+
+    &__form {
+        background-color: $pure-white;
+        border-radius: 1rem;
+        padding: 1rem 1.5rem;
+        max-width: 20rem;
+        width: 100%;
+    }
+
+    &__h2 {
+
+    }
+
+    &__details {
+    
+        &:not(:last-child) {
+            margin-bottom: 1rem;
+        }
+    }
+
+    &__label {
+        display: inline-block;
+        margin-bottom: .3rem;
+        font-size: .8rem;
+    }
+
+    &__input {
+       width: 100%;
+       border-radius: .3rem;
+       padding: .5rem .1rem;
+       border: 1px solid;
+
+       &:focus {
+        outline: none;
+       }
+    }
+
+    &__submit-btn {
+        cursor: pointer;
+        border-radius: .3rem;
+        width: 4rem; height: 2rem;
+        background-color: $medium-dark-blue-2;
+        color: $pure-white;
+
+        &:hover {
+            background-color: $medium-dark-blue;
+        }
+
+    }
+
+    &__submit-btn {
+        cursor: pointer;
+        border-radius: .3rem;
+        width: 4rem; height: 2rem;
+        background-color: $medium-dark-blue-2;
+        color: $pure-white;
+        outline: none;
+
+        &:hover {
+            background-color: $medium-dark-blue;
+        }
+
+    }
+
+    &__back-btn {
+        cursor: pointer;
+        border-radius: .3rem;
+        width: 7rem; height: 2rem;
+       // padding: 1rem;
+        background-color: $pure-white;
+        color: $medium-dark-blue;
+        outline: none;
+        margin-left: 1rem;
+    }
+
+    &__link {
+        text-decoration: none;
+    }
+}

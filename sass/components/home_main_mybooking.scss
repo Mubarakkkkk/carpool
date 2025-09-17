@@ -1,0 +1,107 @@
+@use '../abstracts/variables.scss' as *;
+
+.home {
+
+    &__booking-container {
+        padding: .7rem 3rem;
+    }
+
+    &__booking-header {
+        //border-bottom: 1px solid $light-color;
+        //color: $light-color;
+        //background-color: $light-color;
+        text-transform: capitalize;
+        padding: .1rem;
+        border-bottom: 1px solid $light-dark;
+
+        display: grid;
+        grid-template-columns: 2fr 2fr 2fr 2fr 2fr 2fr ;
+        align-items: center;
+
+       
+    }
+
+    &__booking-head {
+        font-size: .8rem;
+        //text-align: left;
+        color: $light-dark;
+        font-weight: 500;
+    }
+
+    &__booking-content {
+
+    }
+
+    &__booking-carpool {
+        
+    }
+
+    &__booking-shuttle {
+        margin-top: 2.5rem;
+    }
+
+    &__booking-row {
+        display: grid;
+        grid-template-columns: 2fr 2fr 2fr 2fr 2fr 2fr ;
+        align-items: center;   
+
+        border-bottom: 1px solid $medium-dark-green-2;
+
+        &:not(:last-child) {
+            padding-bottom: -10rem;
+        }
+    }
+    
+    &__booking-data {
+        font-size: .8rem;
+        text-transform: capitalize;
+        color: $close-to-dark;
+        font-weight: 500;
+        font-weight: 500;
+    }
+
+    &__booking-icon {
+        width: .7rem;
+        margin-bottom: -.5rem;
+    }
+
+    &__booking-btn-startride {
+        font-size: .7rem;
+        cursor: pointer;
+        border-radius: .3rem;
+        color: $pure-white;
+        background-color: $medium-dark-blue-2;
+        border: 0;
+        padding: .3rem;
+        opacity: 0;
+
+        &:hover {
+            background-color: $medium-dark-blue;
+        }
+        &:active {
+            transform: translateY(.1rem);
+        }
+
+    }
+
+    &__booking-btn-leaveride {
+        font-size: .7rem;
+        cursor: pointer;
+        border-radius: .3rem;
+        color: $pure-white;
+        background-color: $light-danger-2;
+        border: 0;
+        padding: .3rem;
+
+        &:hover {
+            background-color: $light-danger;
+        }
+        &:active {
+            transform: translateY(.1rem);
+        }
+    }
+
+    &__booking-hd {
+        font-weight: 700;
+    }
+}
