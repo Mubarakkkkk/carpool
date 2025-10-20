@@ -60,6 +60,7 @@
     &__submit-btn {
         cursor: pointer;
         border-radius: .3rem;
+        border: none;
         width: 4rem; height: 2rem;
         background-color: $medium-dark-blue-2;
         color: $pure-white;
@@ -74,15 +75,16 @@
     &__back-btn {
         cursor: pointer;
         border-radius: .3rem;
+        border: 1px solid $medium-dark-blue;
         width: 7rem; height: 2rem;
        // padding: 1rem;
         background-color: $pure-white;
-        color: $medium-dark-blue;
         outline: none;
         margin-left: 1rem;
     }
 
     &__link {
         text-decoration: none;
+        color: $medium-dark-blue;
     }
 }

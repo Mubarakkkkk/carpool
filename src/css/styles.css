@@ -51,6 +51,7 @@
 .driver__submit-btn {
   cursor: pointer;
   border-radius: 0.3rem;
+  border: none;
   width: 4rem;
   height: 2rem;
   background-color: rgba(16, 16, 241, 0.6);
@@ -63,15 +64,16 @@
 .driver__back-btn {
   cursor: pointer;
   border-radius: 0.3rem;
+  border: 1px solid rgba(35, 35, 204, 0.9);
   width: 7rem;
   height: 2rem;
   background-color: #FFFFFF;
-  color: rgba(35, 35, 204, 0.9);
   outline: none;
   margin-left: 1rem;
 }
 .driver__link {
   text-decoration: none;
+  color: rgba(35, 35, 204, 0.9);
 }
 
 .home__header {
@@ -423,6 +425,17 @@
 .home__dashboard-header {
   color: #FFFFFF;
 }
+.home__title-box {
+  display: flex;
+  align-items: center;
+}
+.home__bus-icon {
+  margin-bottom: -0.3rem;
+  margin-right: 0.3rem;
+  color: rgba(35, 35, 204, 0.9);
+  width: 3rem;
+  height: 3rem;
+}
 .home__dashboard-h2 {
   font-size: 1.5rem;
   margin-bottom: -0.4rem;
@@ -488,7 +501,7 @@
   display: grid;
   grid-template-columns: 2fr 2fr 2fr 2fr 2fr 2fr;
   align-items: center;
-  border-bottom: 1px solid rgba(16, 241, 35, 0.6);
+  border-bottom: 1px solid rgba(16, 16, 241, 0.6);
 }
 .home__booking-row:not(:last-child) {
   padding-bottom: -10rem;
@@ -797,46 +810,88 @@
 .form {
   background-color: #FFFFFF;
   border-radius: 1rem;
-  padding: 1rem 1.5rem;
+  padding: 1rem 2rem;
   max-width: 20rem;
   width: 100%;
 }
+.form__details {
+  display: flex;
+  flex-direction: column;
+}
 .form__details:not(:last-child) {
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
 }
 .form__label {
   display: inline-block;
-  margin-bottom: 0.3rem;
-  font-size: 0.8rem;
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
 }
 .form__input {
-  width: 100%;
+  box-shadow: 0rem 0.1rem 0.1rem rgba(0, 0, 0, 0.2);
+  background-color: #FFFFFF;
   border-radius: 0.3rem;
-  padding: 0.5rem 0.1rem;
-  border: 1px solid;
+  padding: 1rem;
+  border: none;
+  font-weight: 500;
 }
 .form__input:focus {
   outline: none;
+  background-color: #c4bebe;
 }
 .form__submit-btn {
   cursor: pointer;
   border-radius: 0.3rem;
   width: 4rem;
   height: 2rem;
-  background-color: rgba(16, 16, 241, 0.6);
+  background-color: rgba(35, 35, 204, 0.9);
   color: #FFFFFF;
   outline: none;
   border: 0;
+  margin: auto;
+  transition: transform 0.3s ease-out;
 }
 .form__submit-btn:hover {
-  background-color: rgba(35, 35, 204, 0.9);
+  background-color: rgba(16, 16, 241, 0.6);
+}
+.form__submit-btn:active {
+  transform: translateY(0.3rem);
 }
 .form__create-acc {
   display: block;
-  font-size: 0.8rem;
+  font-size: 1rem;
+  color: hsl(0, 1%, 39%);
 }
 .form__link {
   text-decoration: none;
+  margin-left: 0.3rem;
+}
+.form__link:active, .form__link:visited {
+  color: #000000;
+}
+
+.desc__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #f5f5f5;
+  font-weight: 500;
+}
+.desc__header-1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+.desc__header-2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+.desc__header-3 {
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+.desc__header-4 {
+  font-size: 2.3rem;
+  margin-bottom: 0.5rem;
 }
 
 .student {
@@ -884,6 +939,7 @@
 .student__submit-btn {
   cursor: pointer;
   border-radius: 0.3rem;
+  border: none;
   width: 4rem;
   height: 2rem;
   background-color: rgba(16, 16, 241, 0.6);
@@ -896,23 +952,29 @@
 .student__back-btn {
   cursor: pointer;
   border-radius: 0.3rem;
+  border: 1px solid rgba(35, 35, 204, 0.9);
   width: 7rem;
   height: 2rem;
   background-color: #FFFFFF;
-  color: rgba(35, 35, 204, 0.9);
   outline: none;
   margin-left: 1rem;
 }
 .student__link {
   text-decoration: none;
+  color: rgba(35, 35, 204, 0.9);
 }
 
 .login {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
+  gap: 1rem;
+  padding: 0rem 3rem;
   height: 100vh;
-  background: linear-gradient(rgba(35, 35, 204, 0.8)), url("../../src/assets/shuttle-1.jpeg");
+  background: linear-gradient(rgba(35, 35, 204, 0.9)), url("../../src/assets/shuttle-1.jpeg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 /*# sourceMappingURL=styles.css.map */

@@ -3,57 +3,106 @@
 .form {
     background-color: $pure-white;
     border-radius: 1rem;
-    padding: 1rem 1.5rem;
+    padding: 1rem 2rem;
     max-width: 20rem;
     width: 100%;
     
-
     &__details {
-    
+        display: flex;
+        flex-direction: column;
+
         &:not(:last-child) {
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
         }
     }
 
     &__label {
         display: inline-block;
-        margin-bottom: .3rem;
-        font-size: .8rem;
+        margin-bottom: .6rem;
+        font-size: 1rem;
     }
 
     &__input {
-       width: 100%;
-       border-radius: .3rem;
-       padding: .5rem .1rem;
-       border: 1px solid;
+        box-shadow: $box-shadow;
+        background-color: $pure-white;
+        border-radius: .3rem;
+        padding: 1rem;
+        border: none;
+        font-weight: 500;
 
-       &:focus {
-        outline: none;
-       }
+        &:focus {
+            outline: none;
+            background-color: $light-dark-3;
+        }
     }
 
     &__submit-btn {
         cursor: pointer;
         border-radius: .3rem;
         width: 4rem; height: 2rem;
-        background-color: $medium-dark-blue-2;
+        background-color: $medium-dark-blue;
         color: $pure-white;
         outline: none;
         border: 0;
+        margin: auto;
+        transition: transform .3s ease-out;
 
         &:hover {
-            background-color: $medium-dark-blue;
+            background-color: $medium-dark-blue-2;
+        }
+
+        &:active {
+            transform: translateY(.3rem);
         }
 
     }
 
     &__create-acc {
         display: block;
-        font-size: .8rem;
-        
+        font-size: 1rem;
+        color: $light-dark;
     }   
 
     &__link {
         text-decoration: none;
+        margin-left: .3rem;
+
+        &:active,
+        &:visited {
+            color: $close-to-dark;
+        }
     }
+}
+
+.desc {
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+
+        color: $light-dark-2;
+        font-weight: 500;
+        
+
+        &-1 {
+            font-size: 2rem;
+            margin-bottom: .5rem;
+        }
+        &-2 {
+            font-size: 1.4rem;
+            margin-bottom: .5rem;
+        }
+        &-3 {
+            font-size: .8rem;
+            margin-bottom: .5rem;
+        }
+        &-4 {
+            font-size: 2.3rem;
+            margin-bottom: .5rem;
+        }
+    }
+
+    
 }

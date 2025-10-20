@@ -13,7 +13,9 @@ export const Home = () => {
   return (
     <div className = "home">
       <header className = "home__header">
-        <h3 className = "home__h3">Smart Campus Carpool And Shuttle Booking System</h3>
+        <div className = "home__title-box">
+          <Bus className = "home__bus-icon"/> <h3 className = "home__h3">Smart Campus Carpool And Shuttle Booking System</h3>
+        </div>
         <div className = "home__nav-links">
           <Link to = "/home/dashboard" className = "home__links">
             <div className = "home__links-details">

@@ -32,13 +32,7 @@ export const Login = () => {
         if(selectedDriver) {
             navigateTo("home");
         }
-       
-        // if (username === "admin" && password === '123') {
-        //     navigateTo("/admin");
-        // }
-        // else if (username === "student" && password === '123') {
-        //     navigateTo("/student");
-        // }
+
 
         const studentData = JSON.parse(localStorage.getItem('student_details')) ?? [];
         setSavedStudentDetails(studentData);
@@ -47,16 +41,30 @@ export const Login = () => {
             navigateTo("home");
         }
 
+        else {
+            alert('Incorrect Login Details');
+            return;
+        }
+
     }
 
   return (
     <div className = "login">
+        <div className = "desc">
+            <header className = "desc__header">
+                <h2 className = "desc__header-1">DESIGN AND IMPLEMENTATION OF</h2>
+                <h3 className = "desc__header-2">A WEB BASED SMART CAMPUS CARPOOL AND SHUTTLE BOOKING SYSTEM</h3>
+                <h4 className = "desc__header-3">DESIGN BY</h4>
+                <h4 className = "desc__header-4">ADELEKE SODIQ ADEKUNLE</h4>
+                <h4 className = "desc__header-4">SWD/HND/F23/0031</h4>
+            </header>
+        </div>
         <form className = "form" onSubmit={handleSubmit}>
             <header className = "form__header">
                 <h2 className = "form__h1 center-text txt-lg">LOGIN</h2>
             </header>
             <div className = "form__details">
-                <label htmlFor="username" className = "form__label">Title/Department</label>
+                <label htmlFor="username" className = "form__label">Title/Student Firstname</label>
                 <input type="text" id = "username" className = "form__input" value = { username } onChange = { handleUserName } placeholder="enter your title as driver or student firstname" required/>
             </div>
             <div className = "form__details">

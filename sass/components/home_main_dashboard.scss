@@ -16,6 +16,22 @@
         color: $pure-white;
     }
 
+    &__title-box {
+        display: flex;
+        align-items: center;
+    }
+
+    &__home-h3 {
+       
+    }
+
+    &__bus-icon {
+        margin-bottom: -.3rem;
+        margin-right: .3rem;
+        color: $medium-dark-blue;
+        width: 3rem; height: 3rem;
+    }
+
     &__dashboard-h2 {
         font-size: 1.5rem;
         margin-bottom: -.4rem;

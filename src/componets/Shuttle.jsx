@@ -6,15 +6,11 @@ export const Shuttle = () => {
     const fromOrigin = [
     {value: 'Mini Campus'},
     {value: 'PS'},
-   
-    
   ];
 
   const toDestination = [
     {value: 'PS'},
     {value: 'Mini Campus'},
-   
-   
   ];
 
   const conversationLevel = [
@@ -171,7 +167,7 @@ export const Shuttle = () => {
           </header>
           <button type = "button" className = "home__shuttle-modal-btn" onClick = { () => setCreateRideModal( (bool) => !bool ) }>
             <PlusIcon className = "home__shuttle-plus-icon" />
-              Create Rides
+              Create Shuttle
           </button>
         </div>
   
@@ -221,7 +217,7 @@ export const Shuttle = () => {
         <div className = { createRideModal ? 'shuttle-modal active' : 'shuttle-modal' }>
           <form onSubmit = {handleCreateRide} className = "shuttle-modal__form">
             <div className = "shuttle-modal__heading">
-              <h3 className = "shuttle-modalal__title">Create New Ride</h3>
+              <h3 className = "shuttle-modalal__title">Create New Shuttle Ride</h3>
               <span className = "shuttle-modal__icon-cancel" onClick = { () => setCreateRideModal( (bool) => !bool ) }><SquareX /></span>
             </div>
             <div className = "shuttle-modal__details">
