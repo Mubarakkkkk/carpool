@@ -68,11 +68,11 @@ export const Dashboard = () => {
                     <h5>{allShuttler}</h5>
                     <span>All Created Shuttler</span>
                 </div>
-                <div className = "ride-details__item">
+                {/* <div className = "ride-details__item">
                     <BookAlert/>
                     <h5>{allShuttler}</h5>
                     <span>All Created Shuttler</span>
-                </div>
+                </div> */}
                 <div className = "ride-details__item">
                     <User2Icon />
                     <h5>{allStudent}</h5>

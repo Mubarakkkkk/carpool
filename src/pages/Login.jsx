@@ -20,33 +20,65 @@ export const Login = () => {
     setPassword(evt.target.value);
     }
    
+    // const handleSubmit = (evt) => {
+    //     evt.preventDefault();
+        
+    //     //const selectedDriver = driverData.filter(item => item.service_type === username && item.plateno === password);
+    //     //console.log(driverData)
+    
+    //     const driverData = JSON.parse(localStorage.getItem('driver')) ?? [];
+    //     setSavedDriverDetails(driverData);
+    //     const selectedDriver = savedDriverDetails.find( (dri) => dri.driver_service_type === username && dri.driver_plateno === password )
+    //     if(selectedDriver) {
+    //         navigateTo("home");
+    //     }
+
+
+    //     const studentData = JSON.parse(localStorage.getItem('student_details')) ?? [];
+    //     setSavedStudentDetails(studentData);
+    //     const selectedStudent = savedStudentDetails.find( (stu) => stu.firstname === username && stu.matric_no === password )
+    //     if(selectedStudent) {
+    //         navigateTo("home");
+    //     }
+
+    //     else {
+    //         alert('Incorrect Login Details');
+    //         return;
+    //     }
+
+    // }
+
     const handleSubmit = (evt) => {
         evt.preventDefault();
-        
-        //const selectedDriver = driverData.filter(item => item.service_type === username && item.plateno === password);
-        //console.log(driverData)
-    
+
         const driverData = JSON.parse(localStorage.getItem('driver')) ?? [];
-        setSavedDriverDetails(driverData);
-        const selectedDriver = savedDriverDetails.find( (dri) => dri.driver_service_type === username && dri.driver_plateno === password )
-        if(selectedDriver) {
+        const selectedDriver = driverData.find(
+            (dri) =>
+            dri.driver_service_type === username &&
+            dri.driver_plateno === password
+        );
+
+        if (selectedDriver) {
+            alert('Login Successfully')
             navigateTo("home");
-        }
-
-
-        const studentData = JSON.parse(localStorage.getItem('student_details')) ?? [];
-        setSavedStudentDetails(studentData);
-        const selectedStudent = savedStudentDetails.find( (stu) => stu.firstname === username && stu.matric_no === password )
-        if(selectedStudent) {
-            navigateTo("home");
-        }
-
-        else {
-            alert('Incorrect Login Details');
             return;
         }
 
-    }
+        const studentData = JSON.parse(localStorage.getItem('student_details')) ?? [];
+        const selectedStudent = studentData.find(
+            (stu) =>
+            stu.firstname === username &&
+            stu.matric_no === password
+        );
+
+        if (selectedStudent) {
+            alert('Login Successfully')
+            navigateTo("home");
+            return;
+        }
+
+        alert("Incorrect Login Details");
+    };
 
   return (
     <div className = "login">
