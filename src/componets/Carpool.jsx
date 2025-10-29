@@ -5,12 +5,16 @@ export const Carpool = () => {
 
   // Get previously booked students from localStorage
   const existingBookedStudents = JSON.parse(localStorage.getItem('booked_student_details')) || [];
+
+  // Get previously booked students from localStorage
+  const existingBookedStaff = JSON.parse(localStorage.getItem('booked_staff_details')) || [];
   // Details of the regitered carpool
   const carpoolRideDetails = JSON.parse(localStorage.getItem('carpool_ride')) ?? [];
   //  
 
   const [acceptDriverName, setAcceptDriverName] = useState('');
   const [selectStudent, setSelectStudent] = useState([]);
+  const [selectStaff, setSelectStaff] = useState([]);
   const [hiddenDriverName, setHiddenDriverName] = useState('');
   const [openCarpoolDetails, setOpenCarpoolDetails] = useState(false);
   const [getCarpoolRide, setGetCarpoolRide] = useState(
@@ -34,6 +38,9 @@ export const Carpool = () => {
 
     const allStudent = JSON.parse(localStorage.getItem('student_details'));
     setSelectStudent(allStudent);
+
+    const allStaff = JSON.parse(localStorage.getItem('staff'));
+    setSelectStaff(allStaff);
   }, [])
 
   // Update examDetails when hiddenVal changes
@@ -201,7 +208,49 @@ export const Carpool = () => {
     alert('Rides Created Successfully');
   }
 
-  //localStorage.removeItem('booked_student_details')
+  //// Action when the Staff join ride button is clicked
+  const handleBookedCarpoolStaff = (evt) => {
+    evt.preventDefault();
+
+    const route = carpoolRideDetails.find( (selectRoute) => selectRoute.driver_name === acceptDriverName );
+   
+    //console.log(route)
+    const staffThatBooked = prompt('Enter your staff id');
+    // Find the staff who booked
+    const pickedSelectedStaff = selectStaff.find(
+      (stf) => staffThatBooked === stf.staff_id
+    );
+    //console.log(pickedSelectedStaff);
+    // If any staff not found
+    if (!pickedSelectedStaff) {
+    alert('Staff not found!');
+    return;
+  }
+  
+     // Create the staff object to save
+    const savedThePickedStaff = {
+      surname: pickedSelectedStaff.staff_surname,
+      firstname: pickedSelectedStaff.staff_firstname,
+      staff_id: pickedSelectedStaff.staff_id,
+      staff_dpt: pickedSelectedStaff.staff_dpt,
+      origin: route.origin,
+      destination: route.destination,
+      driver: route.driver_name
+    };
+
+    // Add the new student
+    existingBookedStaff.push(savedThePickedStaff);
+
+    // Save back to localStorage
+    localStorage.setItem(
+      'booked_staff_details',
+      JSON.stringify(existingBookedStaff)
+    );
+
+    alert('Rides Created Successfully');
+  }
+
+  //localStorage.removeItem('booked_staff_details')
   
 
 
@@ -251,6 +300,10 @@ export const Carpool = () => {
               <div className = "home__driver-buttons">
                 <form className = "home__form-btns" onSubmit={handleBookedCarpool}>
                   <button type = "submit" className = "home__btn-join" onClick={ () => setAcceptDriverName(item.driver_name) }>Join Ride</button> 
+                </form>
+
+                <form className = "home__form-btns" onSubmit={handleBookedCarpoolStaff}>
+                  <button type = "submit" className = "home__btn-join" onClick={ () => setAcceptDriverName(item.driver_name) }>Staff Join Ride</button> 
                 </form>
               </div>
             </div>

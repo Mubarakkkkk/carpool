@@ -77,6 +77,19 @@ export const Login = () => {
             return;
         }
 
+        const staffData = JSON.parse(localStorage.getItem('staff')) ?? [];
+        const selectedStaff = staffData.find(
+            (staf) =>
+            staf.staff_firstname === username &&
+            staf.staff_id === password
+        );
+
+        if (selectedStaff) {
+            alert('Login Successfully')
+            navigateTo("home");
+            return;
+        }
+
         alert("Incorrect Login Details");
     };
 
@@ -109,6 +122,7 @@ export const Login = () => {
             <div className = "form__details center-text">
                 <span className = "form__create-acc">Don't have an account?<Link to = "/driver" className = "form__link">Register as Driver</Link></span>
                 <span className = "form__create-acc">Don't have an account?<Link to = "/student" className = "form__link">Register as Student</Link></span>
+                <span className = "form__create-acc">Don't have an account?<Link to = "/staff" className = "form__link">Register as Staff</Link></span>
             </div>
         </form>
     </div>
