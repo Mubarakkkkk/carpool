@@ -54,13 +54,13 @@ export const Login = () => {
         const driverData = JSON.parse(localStorage.getItem('driver')) ?? [];
         const selectedDriver = driverData.find(
             (dri) =>
-            dri.driver_service_type === username &&
-            dri.driver_plateno === password
+            dri.driver_firstname === username &&
+            dri.driver_phone === password
         );
 
         if (selectedDriver) {
             alert('Login Successfully')
-            navigateTo("home");
+            navigateTo("driver-home");
             return;
         }
 
@@ -102,6 +102,8 @@ export const Login = () => {
                 <h4 className = "desc__header-3">DESIGN BY</h4>
                 <h4 className = "desc__header-4">ADELEKE SODIQ ADEKUNLE</h4>
                 <h4 className = "desc__header-4">SWD/HND/F23/0031</h4>
+                <h4 className = "desc__header-3">SUPERVISED BY</h4>
+                <h4 className = "desc__header-4">MRS TOYE N.T</h4>
             </header>
         </div>
         <form className = "form" onSubmit={handleSubmit}>
@@ -109,11 +111,11 @@ export const Login = () => {
                 <h2 className = "form__h1 center-text txt-lg">LOGIN</h2>
             </header>
             <div className = "form__details">
-                <label htmlFor="username" className = "form__label">Title/Student Firstname</label>
+                <label htmlFor="username" className = "form__label">Driver/Student Firstname</label>
                 <input type="text" id = "username" className = "form__input" value = { username } onChange = { handleUserName } placeholder="enter your title as driver or student firstname" required/>
             </div>
             <div className = "form__details">
-                <label htmlFor="password" className = "form__label">Plate No/Matric no</label>
+                <label htmlFor="password" className = "form__label">Phone No/Matric no</label>
                 <input type="password" id = "password" className = "form__input" value = { password } onChange = { handlePassword } placeholder="enter your plate no or matric no" required />
             </div>
             <div className = "form__details center-text">

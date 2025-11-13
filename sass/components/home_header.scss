@@ -77,5 +77,28 @@
 
     &__link-text {
         font-size: .8rem;
+
+        &--noti {
+            position: absolute;
+            color: $medium-dark-blue;
+            width: 1rem; height: 1rem;
+            line-height: 1.5;
+            bottom: 2rem;
+            text-align: center;
+            animation-name: flashing; 
+            animation-duration: 3s; 
+            animation-timing-function: ease-out; 
+            animation-iteration-count: infinite;
+        } 
+    }
+}
+
+@keyframes flashing {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
     }
 }

@@ -178,22 +178,22 @@
 
 .shuttle-modal {
     position: fixed;
-    top: 0; right: 0; left: 0;
+    top: 2rem; right: 0; left: 0;
     height: 100vh;
-    z-index: 1;
+    //z-index: 1;
     overflow: auto;
-    visibility: hidden;
+   // visibility: hidden;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    &.active {
-        visibility: visible;
-    }
+    // &.active {
+    //     visibility: visible;
+    // }
 
     &__form {
-        box-shadow: 0 0 0px 100rem rgba(#000000,  .8);
+        box-shadow: 0 .2rem 10px rgba(0, 0, 0, .8);
         background-color: $pure-white;
         border-radius: 1rem;
         padding: .3rem 1rem;

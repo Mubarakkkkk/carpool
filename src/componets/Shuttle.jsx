@@ -3,7 +3,7 @@ import { PlusIcon, LocationEdit, SquareX, Timer, Settings, UsersIcon, ArrowRight
 
 export const Shuttle = () => {
 
-    const fromOrigin = [
+  const fromOrigin = [
     {value: 'Mini Campus'},
     {value: 'PS'},
   ];
@@ -30,11 +30,14 @@ export const Shuttle = () => {
 
    // Get previously booked students from localStorage
   const existingBookedStudents = JSON.parse(localStorage.getItem('booked_student_details_shuttle')) || [];
-  //  
+
+  //   // Get previously booked students from localStorage
+  const existingBookedStaff = JSON.parse(localStorage.getItem('shuttle_booked_staff_details')) || [];
 
   const [createRideModal, setCreateRideModal] = useState(false); // Show the modal form for booking shuttle
   const [acceptDriverName, setAcceptDriverName] = useState('');
   const [selectStudent, setSelectStudent] = useState([]);
+  const [selectStaff, setSelectStaff] = useState([]);
   const [hiddenDriverName, setHiddenDriverName] = useState('');
   const [openCarpoolDetails, setOpenCarpoolDetails] = useState(false);
 
@@ -45,6 +48,7 @@ export const Shuttle = () => {
       date: '',
       time: '',
       max_passenger: '',
+      amount: '',
       conversation_level: '',
       temperature: ''
     }
@@ -56,6 +60,9 @@ export const Shuttle = () => {
 
     const allStudent = JSON.parse(localStorage.getItem('student_details'));
     setSelectStudent(allStudent);
+
+    const allStaff = JSON.parse(localStorage.getItem('staff'));
+    setSelectStaff(allStaff);
   }, [])
 
   const handleChange = (e) => {
@@ -72,6 +79,7 @@ export const Shuttle = () => {
       !carpoolRide.date ||
       !carpoolRide.time ||
       !carpoolRide.max_passenger ||
+      !carpoolRide.amount ||
       !carpoolRide.conversation_level ||
       !carpoolRide.temperature 
     ) {
@@ -91,6 +99,7 @@ export const Shuttle = () => {
       date: carpoolRide.date,
       time: carpoolRide.time,
       max_passenger: carpoolRide.max_passenger,
+      amount: carpoolRide.amount,
       conversation_level: carpoolRide.conversation_level,
       temperature: carpoolRide.temperature,
     }
@@ -108,6 +117,7 @@ export const Shuttle = () => {
         date: '',
         time: '',
         max_passenger: '',
+        amount: '',
         conversation_level: '',
         temperature: ''
       }
@@ -115,26 +125,29 @@ export const Shuttle = () => {
   }
   //localStorage.removeItem('booked_student_details_shuttle')
 
+  const stat = 'upcoming';
   //// Action when the booked shuttle button is clicked
-  const handleBookedCarpool = (evt) => {
+  const handleBookedShuttle = (evt) => {
     evt.preventDefault();
 
     const route = carpoolRideDetails.find( (selectRoute) => selectRoute.driver_name === acceptDriverName );
    
     //console.log(route)
     const studentThatBooked = prompt('Enter your matric no');
-    // Find the student who booked
+    const makeSure = confirm('Did you agree with the amount to be paid for this ride');
+    if(makeSure) {
+       // Find the student who booked
     const pickedSelectedStudent = selectStudent.find(
       (std) => studentThatBooked === std.matric_no
     );
 
     // If any student not found
     if (!pickedSelectedStudent) {
-    alert('Student not found!');
-    return;
-  }
+      alert('Student not found!');
+      return;
+    }
   
-     // Create the student object to save
+    // Create the student object to save
     const savedThePickedStudent = {
       surname: pickedSelectedStudent.surname,
       firstname: pickedSelectedStudent.firstname,
@@ -143,19 +156,73 @@ export const Shuttle = () => {
       department: pickedSelectedStudent.department,
       origin: route.origin,
       destination: route.destination,
-      driver: route.driver_name
+      driver: route.driver_name,
+      status: stat
     };
 
     // Add the new student
     existingBookedStudents.push(savedThePickedStudent);
 
     // Save back to localStorage
-    localStorage.setItem(
-      'booked_student_details_shuttle',
-      JSON.stringify(existingBookedStudents)
-    );
+      localStorage.setItem(
+        'booked_student_details_shuttle',
+        JSON.stringify(existingBookedStudents)
+      );
+      alert('Successfully Booked');
+      return;
+    }
+    else if(!makeSure) {
+      return;
+    }
+  }
 
-    alert('Successfully Booked');
+   //// Action when the Staff booked ride button is clicked
+  const handleBookedShuttleStaff = (evt) => {
+    evt.preventDefault();
+
+    const route = carpoolRideDetails.find( (selectRoute) => selectRoute.driver_name === acceptDriverName );
+   
+    //console.log(route)
+    const staffThatBooked = prompt('Enter your staff id');
+    const makeSure = confirm('Did you agree with the amount to be paid for this ride');
+    if(makeSure) {
+      // Find the staff who booked
+      const pickedSelectedStaff = selectStaff.find(
+        (stf) => staffThatBooked === stf.staff_id
+      );
+      //console.log(pickedSelectedStaff);
+      // If any staff not found
+      if (!pickedSelectedStaff) {
+        alert('Staff not found!');
+        return;
+      }
+    
+      // Create the staff object to save
+      const savedThePickedStaff = {
+        surname: pickedSelectedStaff.staff_surname,
+        firstname: pickedSelectedStaff.staff_firstname,
+        staff_id: pickedSelectedStaff.staff_id,
+        staff_dpt: pickedSelectedStaff.staff_dpt,
+        origin: route.origin,
+        destination: route.destination,
+        driver: route.driver_name,
+        status: stat
+      };
+
+      // Add the new student
+      existingBookedStaff.push(savedThePickedStaff);
+
+      // Save back to localStorage
+      localStorage.setItem(
+        'shuttle_booked_staff_details',
+        JSON.stringify(existingBookedStaff)
+      );
+
+      alert('Shuttle Rides Created Successfully');
+    }
+    else if(!makeSure) {
+      return;
+    }
   }
 
   return (
@@ -165,10 +232,10 @@ export const Shuttle = () => {
             <h3 className = "home__shuttle-h3">Shuttle Rides</h3>
             <p className = "home__shuttle-text">Create sustainable and comfortable shuttler rides</p>
           </header>
-          <button type = "button" className = "home__shuttle-modal-btn" onClick = { () => setCreateRideModal( (bool) => !bool ) }>
+          {/* <button type = "button" className = "home__shuttle-modal-btn" onClick = { () => setCreateRideModal( (bool) => !bool ) }>
             <PlusIcon className = "home__shuttle-plus-icon" />
               Create Shuttle
-          </button>
+          </button> */}
         </div>
   
         {
@@ -193,6 +260,10 @@ export const Shuttle = () => {
                     <UsersIcon className = "home__view-listed-shuttle-icon" />
                     Seat <span className = "home__view-listed-shuttle-txt">{item.max_passenger}</span>
                   </div>
+                  <div className = "home__view-listed-shuttle-box-4">
+                    <UsersIcon className = "home__view-listed-shuttle-icon" />
+                    Amount #<span className = "home__view-listed-shuttle-txt">{item.amount}</span>
+                  </div>
                 </div>
                 <div>
                   <button type = "button" className = "home__shuttle-view-btn" onClick={ () => setHiddenDriverName(item.driver_name) }>View Details</button>
@@ -202,8 +273,11 @@ export const Shuttle = () => {
               <div className = "home__shuttle-driver-details-container">
                 <p className = "home__shuttle-driver-name">{ item.driver_name }</p>
                 <div className = "home__shuttle-driver-buttons">
-                  <form className = "home__shuttle-form-btns" onSubmit={handleBookedCarpool}>
+                  <form className = "home__shuttle-form-btns" onSubmit={handleBookedShuttle}>
                     <button type = "submit" className = "home__shuttle-btn-join" onClick={ () => setAcceptDriverName(item.driver_name) }>Book Your Shuttle</button>  
+                  </form>
+                  <form className = "home__shuttle-form-btns" onSubmit={handleBookedShuttleStaff}>
+                    <button type = "submit" className = "home__shuttle-btn-join" onClick={ () => setAcceptDriverName(item.driver_name) }>For Staff</button>  
                   </form>
                 </div>
               </div>
@@ -214,7 +288,7 @@ export const Shuttle = () => {
         
         
         {/* Create Shuttle Booking System modal form */}
-        <div className = { createRideModal ? 'shuttle-modal active' : 'shuttle-modal' }>
+        {/* <div className = { createRideModal ? 'shuttle-modal active' : 'shuttle-modal' }>
           <form onSubmit = {handleCreateRide} className = "shuttle-modal__form">
             <div className = "shuttle-modal__heading">
               <h3 className = "shuttle-modalal__title">Create New Shuttle Ride</h3>
@@ -272,6 +346,10 @@ export const Shuttle = () => {
                   <label htmlFor="date" className = "shuttle-modal__label">Max Passenger</label>
                   <input type = "number" name="max_passenger" className = "shuttle-modal__input" onChange = {handleChange} value = {carpoolRide.max_passenger} />
                 </div>
+                <div className = "shuttle-modal__group">
+                  <label htmlFor="date" className = "shuttle-modal__label">Amount (NGN)</label>
+                  <input type = "text" name="amount" className = "shuttle-modal__input" onChange = {handleChange} value = {carpoolRide.amount} />
+                </div>
                 
               </div>
               <div className = "shuttle-modal__title-details">
@@ -308,7 +386,7 @@ export const Shuttle = () => {
               </div>
             </div>
           </form>
-        </div>
+        </div> */}
   
         {/*  View form modal of carpool details registered */}
       {/* {

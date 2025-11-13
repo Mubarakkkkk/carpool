@@ -11,7 +11,9 @@ export const DriverReg = () => {
   const newDriverDetails = JSON.parse(localStorage.getItem('driver')) ?? [];
   const [driverDetails, setDriverDetails] = useState(
     {
-      fullname: '',
+      surname: '',
+      firstname: '',
+      phone_no: '',
       plateno: '',
       service_type: '',
       reg_date: '',
@@ -27,7 +29,9 @@ export const DriverReg = () => {
     evt.preventDefault();
 
     if(
-      !driverDetails.fullname ||
+      !driverDetails.surname ||
+      !driverDetails.firstname ||
+      !driverDetails.phone_no ||
       !driverDetails.plateno ||
       !driverDetails.service_type ||
       !driverDetails.reg_date ||
@@ -38,7 +42,9 @@ export const DriverReg = () => {
     }
 
     const saveDriverDetails = {
-      driver_name: driverDetails.fullname,
+      driver_surname: driverDetails.surname,
+      driver_firstname: driverDetails.firstname,
+      driver_phone: driverDetails.phone_no,
       driver_plateno: driverDetails.plateno,
       driver_service_type: driverDetails.service_type,
       driver_reg_date: driverDetails.reg_date,
@@ -53,7 +59,9 @@ export const DriverReg = () => {
     //return;
 
     setDriverDetails({
-      fullname: '',
+      surname: '',
+      firstname: '',
+      phone_no: '',
       plateno: '',
       service_type: '',
       reg_date: '',
@@ -70,8 +78,16 @@ export const DriverReg = () => {
           <h2 className = "driver__h2 center-text txt-lg">Driver's Registration Form</h2>
         </header>
         <div className = "driver__details">
-          <label htmlFor="fullname" className = "driver__label">FullName</label>
-          <input type="text" name="fullname" id="fullname" className = "driver__input"  onChange = {handleDriverChange} value = {driverDetails.fullname} />
+          <label htmlFor="surname" className = "driver__label">SurName</label>
+          <input type="text" name="surname" id="surname" className = "driver__input"  onChange = {handleDriverChange} value = {driverDetails.surname} />
+        </div>
+        <div className = "driver__details">
+          <label htmlFor="firstname" className = "driver__label">FirstName</label>
+          <input type="text" name="firstname" id="firstname" className = "driver__input"  onChange = {handleDriverChange} value = {driverDetails.firstname} />
+        </div>
+        <div className = "driver__details">
+          <label htmlFor="phone" className = "driver__label">Phone No</label>
+          <input type="text" name="phone_no" id="phone" className = "driver__input"  onChange = {handleDriverChange} value = {driverDetails.phone_no} />
         </div>
         <div className = "driver__details">
           <label htmlFor="plateno" className = "driver__label">Plate No</label>

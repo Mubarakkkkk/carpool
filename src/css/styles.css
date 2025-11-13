@@ -137,7 +137,28 @@
 .home__link-text {
   font-size: 0.8rem;
 }
+.home__link-text--noti {
+  position: absolute;
+  color: rgba(35, 35, 204, 0.9);
+  width: 1rem;
+  height: 1rem;
+  line-height: 1.5;
+  bottom: 2rem;
+  text-align: center;
+  animation-name: flashing;
+  animation-duration: 3s;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}
 
+@keyframes flashing {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
 .home__carpool {
   padding: 0.7rem 3rem;
 }
@@ -273,25 +294,23 @@
 
 .modal {
   position: fixed;
-  top: 0;
+  top: 2rem;
   right: 0;
   left: 0;
   height: 100vh;
   z-index: 1;
   overflow: auto;
-  visibility: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
 }
-.modal.active {
-  visibility: visible;
-}
 .modal__form {
-  box-shadow: 0 0 0px 100rem rgba(0, 0, 0, 0.8);
+  box-shadow: 0 0.2rem 10px rgba(0, 0, 0, 0.8);
   background-color: #FFFFFF;
   border-radius: 1rem;
-  padding: 0.3rem 1rem;
+  padding: 1rem;
+  width: 100%;
+  max-width: 35rem;
 }
 .modal__heading {
   display: flex;
@@ -550,6 +569,8 @@
 }
 .home__booking-hd {
   font-weight: 700;
+  text-transform: uppercase;
+  color: #d41515;
 }
 
 .home__shuttle {
@@ -688,22 +709,17 @@
 
 .shuttle-modal {
   position: fixed;
-  top: 0;
+  top: 2rem;
   right: 0;
   left: 0;
   height: 100vh;
-  z-index: 1;
   overflow: auto;
-  visibility: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
 }
-.shuttle-modal.active {
-  visibility: visible;
-}
 .shuttle-modal__form {
-  box-shadow: 0 0 0px 100rem rgba(0, 0, 0, 0.8);
+  box-shadow: 0 0.2rem 10px rgba(0, 0, 0, 0.8);
   background-color: #FFFFFF;
   border-radius: 1rem;
   padding: 0.3rem 1rem;

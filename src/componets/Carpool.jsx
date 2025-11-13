@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { PlusIcon, LocationEdit, SquareX, Timer, Settings, UsersIcon, ArrowRight } from 'lucide-react'
 
 export const Carpool = () => {
+//localStorage.removeItem('carpool_ride');
 
   // Get previously booked students from localStorage
   const existingBookedStudents = JSON.parse(localStorage.getItem('booked_student_details')) || [];
@@ -27,11 +28,11 @@ export const Carpool = () => {
       maxPass: '',
       minPass: '',
       conversation: '',
-      temperature: ''
+      temperature: '',
+      amount: ''
     }
   );
 
-  
   useEffect(() => {
     // const newRegCarpool = JSON.parse(localStorage.getItem('carpool_ride'));
     // setCarpoolDetails(newRegCarpool);
@@ -43,7 +44,7 @@ export const Carpool = () => {
     setSelectStaff(allStaff);
   }, [])
 
-  // Update examDetails when hiddenVal changes
+  // Update  when hiddenVal changes
   useEffect(() => {
     if (hiddenDriverName && carpoolRideDetails.length > 0) {
       const selectedCarpoolRide = carpoolRideDetails.find(car => car.driver_name === hiddenDriverName);
@@ -57,7 +58,8 @@ export const Carpool = () => {
           maxPass: selectedCarpoolRide.max_passenger,
           minPass: selectedCarpoolRide.min_passenger,
           conversation: selectedCarpoolRide.conversation_level,
-          temperature: selectedCarpoolRide.temperature
+          temperature: selectedCarpoolRide.temperature,
+          amount: selectedCarpoolRide.amount
           
         });
         
@@ -105,7 +107,8 @@ export const Carpool = () => {
       max_passenger: '',
       min_passenger: '',
       conversation_level: '',
-      temperature: ''
+      temperature: '',
+      amount: ''
     }
   )
 
@@ -125,7 +128,8 @@ export const Carpool = () => {
       !carpoolRide.max_passenger ||
       !carpoolRide.min_passenger ||
       !carpoolRide.conversation_level ||
-      !carpoolRide.temperature 
+      !carpoolRide.temperature ||
+      !carpoolRide.amount 
     ) {
       alert('All fields must be filled');
       return;
@@ -143,6 +147,7 @@ export const Carpool = () => {
       min_passenger: carpoolRide.min_passenger,
       conversation_level: carpoolRide.conversation_level,
       temperature: carpoolRide.temperature,
+      amount: carpoolRide.amount
     }
 
     // add new exam to the array
@@ -160,10 +165,13 @@ export const Carpool = () => {
         max_passenger: '',
         min_passenger: '',
         conversation_level: '',
-        temperature: ''
+        temperature: '',
+        amount: ''
       }
     )
   }
+
+  const stat = 'upcoming';
 
   //// Action when the join ride button is clicked
   const handleBookedCarpool = (evt) => {
@@ -173,39 +181,48 @@ export const Carpool = () => {
    
     //console.log(route)
     const studentThatBooked = prompt('Enter your matric no');
-    // Find the student who booked
-    const pickedSelectedStudent = selectStudent.find(
-      (std) => studentThatBooked === std.matric_no
-    );
+    const makeSure = confirm('Did you agree with the amount to be paid for this ride');
+    if (makeSure) {
+      // Find the student who booked
+      const pickedSelectedStudent = selectStudent.find(
+        (std) => studentThatBooked === std.matric_no
+      );
 
-    // If any student not found
-    if (!pickedSelectedStudent) {
-    alert('Student not found!');
-    return;
-  }
-  
-     // Create the student object to save
-    const savedThePickedStudent = {
-      surname: pickedSelectedStudent.surname,
-      firstname: pickedSelectedStudent.firstname,
-      matric_no: pickedSelectedStudent.matric_no,
-      faculty: pickedSelectedStudent.faculty,
-      department: pickedSelectedStudent.department,
-      origin: route.origin,
-      destination: route.destination,
-      driver: route.driver_name
-    };
+      // If any student not found
+      if (!pickedSelectedStudent) {
+        alert('Student not found!');
+        return;
+      }
 
-    // Add the new student
-    existingBookedStudents.push(savedThePickedStudent);
+      // Create the student object to save
+      const savedThePickedStudent = {
+        surname: pickedSelectedStudent.surname,
+        firstname: pickedSelectedStudent.firstname,
+        matric_no: pickedSelectedStudent.matric_no,
+        faculty: pickedSelectedStudent.faculty,
+        department: pickedSelectedStudent.department,
+        origin: route.origin,
+        destination: route.destination,
+        driver: route.driver_name,
+        status: stat
+      };
 
-    // Save back to localStorage
-    localStorage.setItem(
-      'booked_student_details',
-      JSON.stringify(existingBookedStudents)
-    );
+      // Add the new student
+      existingBookedStudents.push(savedThePickedStudent);
 
-    alert('Rides Created Successfully');
+      // Save back to localStorage
+      localStorage.setItem(
+        'booked_student_details',
+        JSON.stringify(existingBookedStudents)
+      );
+
+      alert('Rides Created Successfully');
+    }
+
+    else if (!makeSure) {
+      return;
+    }  
+   
   }
 
   //// Action when the Staff join ride button is clicked
@@ -216,43 +233,51 @@ export const Carpool = () => {
    
     //console.log(route)
     const staffThatBooked = prompt('Enter your staff id');
-    // Find the staff who booked
-    const pickedSelectedStaff = selectStaff.find(
-      (stf) => staffThatBooked === stf.staff_id
-    );
-    //console.log(pickedSelectedStaff);
-    // If any staff not found
-    if (!pickedSelectedStaff) {
-    alert('Staff not found!');
-    return;
+    const makeSure = confirm('Did you agree with the amount to be paid for this ride');
+    if(makeSure) {
+
+        // Find the staff who booked
+      const pickedSelectedStaff = selectStaff.find(
+        (stf) => staffThatBooked === stf.staff_id
+      );
+      //console.log(pickedSelectedStaff);
+      // If any staff not found
+      if (!pickedSelectedStaff) {
+        alert('Staff not found!');
+        return;
+      }
+    
+      // Create the staff object to save
+      const savedThePickedStaff = {
+        surname: pickedSelectedStaff.staff_surname,
+        firstname: pickedSelectedStaff.staff_firstname,
+        staff_id: pickedSelectedStaff.staff_id,
+        staff_dpt: pickedSelectedStaff.staff_dpt,
+        origin: route.origin,
+        destination: route.destination,
+        driver: route.driver_name,
+        status: stat
+      };
+
+      // Add the new student
+      existingBookedStaff.push(savedThePickedStaff);
+
+      // Save back to localStorage
+      localStorage.setItem(
+        'booked_staff_details',
+        JSON.stringify(existingBookedStaff)
+      );
+
+      alert('Rides Created Successfully');
+      return;
+
+    }
+
+    else if (!makeSure) {
+      return;
+    }  
+    
   }
-  
-     // Create the staff object to save
-    const savedThePickedStaff = {
-      surname: pickedSelectedStaff.staff_surname,
-      firstname: pickedSelectedStaff.staff_firstname,
-      staff_id: pickedSelectedStaff.staff_id,
-      staff_dpt: pickedSelectedStaff.staff_dpt,
-      origin: route.origin,
-      destination: route.destination,
-      driver: route.driver_name
-    };
-
-    // Add the new student
-    existingBookedStaff.push(savedThePickedStaff);
-
-    // Save back to localStorage
-    localStorage.setItem(
-      'booked_staff_details',
-      JSON.stringify(existingBookedStaff)
-    );
-
-    alert('Rides Created Successfully');
-  }
-
-  //localStorage.removeItem('booked_staff_details')
-  
-
 
   return (
     <div className = "home__carpool">
@@ -261,10 +286,10 @@ export const Carpool = () => {
           <h3 className = "home__carpool-h3">Carpool Rides</h3>
           <p className = "home__carpool-text">Create sustainable campus rides</p>
         </header>
-        <button type = "button" className = "home__carpool-modal-btn" onClick = { () => setCreateRideModal( (bool) => !bool ) }>
+        {/* <button type = "button" className = "home__carpool-modal-btn" onClick = { () => setCreateRideModal( (bool) => !bool ) }>
           <PlusIcon className = "home__carpool-plus-icon" />
             Create Ride
-        </button>
+        </button> */}
       </div>
 
       {
@@ -289,6 +314,10 @@ export const Carpool = () => {
                   <UsersIcon className = "home__view-listed-carpool-icon" />
                   Seat <span className = "home__view-listed-carpool-txt">{item.min_passenger}</span>/<span className = "home__view-listed-carpool-txt">{item.max_passenger}</span>
                 </div>
+                <div className = "home__view-listed-carpool-box-4">
+                  <UsersIcon className = "home__view-listed-carpool-icon" />
+                  Amount #<span className = "home__view-listed-carpool-txt">{item.amount}</span>
+                </div>
               </div>
               <div>
                 <button type = "button" className = "home__view-btn" onClick={ () => setHiddenDriverName(item.driver_name) }>View Details</button>
@@ -310,109 +339,7 @@ export const Carpool = () => {
           </div>
         ) )
       }
-
       
-      
-      {/* Create ride modal form */}
-      <div className = { createRideModal ? 'modal active' : 'modal' }>
-        <form onSubmit = {handleCreateRide} className = "modal__form">
-          <div className = "modal__heading">
-            <h3 className = "modal__title">Create New Ride</h3>
-            <span className = "modal__icon-cancel" onClick = { () => setCreateRideModal( (bool) => !bool ) }><SquareX /></span>
-          </div>
-          <div className = "modal__details">
-            <div className = "modal__title-details">
-              <LocationEdit className = "modal__icon" />
-              <p className = "modal__title-text">Route Details</p>
-            </div>
-            <div className = "modal__wrapper">
-              <div className = "modal__group">
-                <label htmlFor="" className = "modal__label">From</label>
-                <select name="from_origin" className = "modal__select" onChange = {handleChange} value = {carpoolRide.from_origin}>
-                  <option value="">Select Origin</option>
-                  {
-                    fromOrigin.map( ( { value } ) => (
-                      <option value = {value} key = {value}>{value}</option>
-                    ) )
-                  }
-                </select>
-              </div>
-              <div className = "modal__group">
-                <label htmlFor="" className = "modal__label">To</label>
-                <select name="to_destination" className = "modal__select" onChange = {handleChange} value = {carpoolRide.to_destination}>
-                  <option value="">Select Origin</option>
-                  {
-                    toDestination.map( ( { value } ) => (
-                      <option value = {value} key = {value}>{value}</option>
-                    ) )
-                }
-                </select>
-              </div>
-            </div>
-            <div className = "modal__title-details">
-              <Timer className = "modal__icon" />
-              <p className = "modal__title-text">Schedule</p>
-            </div>
-            <div className = "modal__wrapper">
-              <div className = "modal__group">
-                <label htmlFor="date" className = "modal__label">Date</label>
-                <input type = "date" name="date" className = "modal__input" onChange = {handleChange} value = {carpoolRide.date} />
-              </div>
-              <div className = "modal__group">
-                <label htmlFor="" className = "modal__label">Time</label>
-                <input type = "time" name="time" className = "modal__input" onChange = {handleChange} value = {carpoolRide.time} /> 
-              </div>
-            </div>
-            <div className = "modal__title-details">
-              <UsersIcon className = "modal__icon" />
-              <p className = "modal__title-text">Ride Details</p>
-            </div>
-            <div className = "modal__wrapper">
-              <div className = "modal__group">
-                <label htmlFor="date" className = "modal__label">Max Passenger</label>
-                <input type = "number" name="max_passenger" className = "modal__input" onChange = {handleChange} value = {carpoolRide.max_passenger} />
-              </div>
-              <div className = "modal__group">
-                <label htmlFor="" className = "modal__label">Min Passenger</label>
-                <input type = "number" name="min_passenger" className = "modal__input" onChange = {handleChange} value = {carpoolRide.min_passenger} /> 
-              </div>
-            </div>
-            <div className = "modal__title-details">
-              <Settings className = "modal__icon" />
-              <p className = "modal__title-text">Ride Preferences</p>
-            </div>
-            <div className = "modal__wrapper">
-              <div className = "modal__group">
-                <label htmlFor="" className = "modal__label">Conversation Level</label>
-                <select name="conversation_level" className = "modal__select" onChange = {handleChange} value = {carpoolRide.conversation_level}>
-                  <option value="">Select Conversation Level</option>
-                  {
-                    conversationLevel.map( ( { value } ) => (
-                      <option value = {value} key = {value}>{value}</option>
-                    ) )
-                }
-                </select>
-              </div>
-              <div className = "modal__group">
-                <label htmlFor="" className = "modal__label">Temperature</label>
-                <select name="temperature" className = "modal__select" onChange = {handleChange} value = {carpoolRide.temperature}>
-                  <option value="">Select Temperature</option>
-                  {
-                    temperature.map( ( { value } ) => (
-                      <option value = {value} key = {value}>{value}</option>
-                    ) )
-                }
-                </select> 
-              </div>
-            </div>
-            <div className = "modal__btn-box">
-              <button type = "button" className = "modal__btn-cancel">Cancel</button>
-              <button type = "submit" className = "modal__btn-ride">Create Ride</button>
-            </div>
-          </div>
-        </form>
-      </div>
-
       {/*  View form modal of carpool details registered */}
      {
       openCarpoolDetails && (

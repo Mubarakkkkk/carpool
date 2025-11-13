@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link, Routes, Route } from 'react-router-dom'
-import { HomeIcon, Car, Bus, LocationEdit, Calendar, ArrowRight} from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { HomeIcon, Car, Bus, Calendar, ArrowRight, MessagesSquare} from 'lucide-react';
 
 import { Dashboard } from '../componets/Dashboard';
 import { Carpool } from '../componets/Carpool';
@@ -9,7 +10,8 @@ import { Shuttle } from '../componets/Shuttle';
 
 export const Home = () => {
 
-
+  
+  
   return (
     <div className = "home">
       <header className = "home__header">
@@ -21,7 +23,7 @@ export const Home = () => {
             <div className = "home__links-details">
               <span><HomeIcon className = "home__link-icon" /></span>
               <span className = "home__link-text">Dashboard</span>
-            </div>
+            </div>  
           </Link>
           <Link to = "/home/carpool" className = "home__links">
             <div className = "home__links-details">
